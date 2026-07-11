@@ -1,0 +1,564 @@
+<meta charset="utf-8">
+<title>Kunaal's Birthday Weekend — The Poconos Protocol</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/fraunces-normal-900.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:600;font-display:swap;src:url(fonts/fraunces-italic-600.woff2) format('woff2')}
+:root{
+  --night:#0b1c17;
+  --night-2:#0e241d;
+  --pine:#16302a;
+  --pine-2:#1c3b32;
+  --line:#2b4c41;
+  --cream:#f2e9d5;
+  --cream-dim:#c8bda3;
+  --moss:#8fae9c;
+  --felt:#f4632a;
+  --felt-soft:#ff8a55;
+  --firefly:#e9a93c;
+  --display:'Fraunces', Georgia, serif;
+  --body:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--cream);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+::selection{background:var(--felt);color:#0b1c17}
+a{color:var(--felt-soft)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;
+  background:linear-gradient(180deg,#07120e 0%,#0a1e18 45%,#123027 78%,#16362c 100%)}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.moon{position:absolute;top:9%;right:12%;width:74px;height:74px;border-radius:50%;
+  background:radial-gradient(circle at 38% 35%,#fdf6dd 0%,#f0e3b8 55%,#e3d29e 100%);
+  box-shadow:0 0 40px 12px rgba(240,227,184,.28),0 0 120px 40px rgba(240,227,184,.12)}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 68% 62%,rgba(0,0,0,.10) 0 8px,transparent 9px),
+             radial-gradient(circle at 40% 70%,rgba(0,0,0,.08) 0 5px,transparent 6px),
+             radial-gradient(circle at 62% 30%,rgba(0,0,0,.07) 0 6px,transparent 7px)}
+.ridge{position:absolute;left:0;right:0;bottom:0;width:100%;pointer-events:none}
+.ridge svg{display:block;width:100%;height:auto}
+.hero-inner{position:relative;z-index:5;padding:90px 22px 150px;max-width:880px}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--firefly);font-weight:600}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(46px,9.4vw,104px);line-height:.96;margin:18px 0 10px;text-wrap:balance;
+  color:var(--cream);text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 60px rgba(233,169,60,.18)}
+.hero h1 .accent{color:var(--felt);font-style:italic;font-weight:600}
+.hero .sub{font-size:clamp(15px,2.4vw,19px);color:var(--cream-dim);max-width:560px;margin:0 auto 30px;text-wrap:balance}
+.datebar{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 26px;margin-bottom:34px;color:var(--cream)}
+.datebar .dot{color:var(--felt)}
+.count{display:flex;gap:12px;justify-content:center;margin-bottom:36px}
+.count .cell{background:rgba(14,32,26,.72);border:1px solid var(--line);border-radius:12px;padding:12px 0;width:76px;backdrop-filter:blur(3px)}
+.count .n{font-family:var(--display);font-weight:900;font-size:30px;line-height:1;font-variant-numeric:tabular-nums;display:block}
+.count .l{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--moss)}
+.cakebtn{font-family:var(--body);font-weight:700;font-size:15px;color:#12100a;background:var(--felt);border:none;border-radius:999px;padding:14px 26px;cursor:pointer;
+  box-shadow:0 4px 0 #a83c12,0 10px 30px rgba(244,99,42,.35);transition:transform .12s ease}
+.cakebtn:hover{transform:translateY(-2px)}
+.cakebtn:active{transform:translateY(2px);box-shadow:0 2px 0 #a83c12}
+.cakebtn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--firefly);outline-offset:3px}
+.scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:6;color:var(--moss);font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+.scrollcue::after{content:"";display:block;width:1px;height:34px;background:linear-gradient(var(--moss),transparent);margin:8px auto 0;animation:drip 2s ease-in-out infinite}
+@keyframes drip{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* ---------- SECTIONS ---------- */
+section{padding:84px 0 30px}
+.lights{display:block;width:100%;max-width:1060px;margin:0 auto;padding:0 22px;height:46px;overflow:visible}
+.lights .bulb{animation:flick 3.4s ease-in-out infinite}
+.lights .bulb:nth-child(3n){animation-delay:1.2s}.lights .bulb:nth-child(4n){animation-delay:2.1s}
+@keyframes flick{0%,100%{opacity:.65}50%{opacity:1}}
+.sec-head{margin-bottom:38px}
+.sec-head .eyebrow{display:block;margin-bottom:10px}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(34px,5.6vw,54px);line-height:1.02;text-wrap:balance}
+h2 em{color:var(--felt);font-style:italic;font-weight:600}
+.sec-head p{color:var(--cream-dim);max-width:62ch;margin-top:14px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .scrollcue::after,.lights .bulb{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* house stats */
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 34px}
+.stat{border:1px solid var(--line);background:var(--night-2);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;letter-spacing:.04em}
+.stat b{color:var(--firefly);font-weight:700}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.card{position:relative;border-radius:16px;overflow:hidden;background:var(--pine);border:1px solid var(--line);grid-column:span 2;display:flex;flex-direction:column}
+.card.w3{grid-column:span 3}.card.w6{grid-column:span 6}
+.card img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .5s ease}
+.card.w6 img{height:min(56vw,430px)}
+.card:hover img{transform:scale(1.04)}
+.card .cap{padding:14px 16px 16px;border-top:1px solid var(--line)}
+.card .cap h3{font-family:var(--display);font-weight:900;font-size:19px;margin-bottom:3px}
+.card .cap p{font-size:13.5px;color:var(--cream-dim);line-height:1.5}
+.amen{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.amen span{font-size:13px;border:1px dashed var(--line);border-radius:999px;padding:7px 14px;color:var(--cream-dim)}
+.amen span b{color:var(--cream);font-weight:600}
+.btnrow{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:14.5px;border-radius:999px;padding:13px 24px;transition:transform .12s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:var(--felt);color:#12100a;box-shadow:0 4px 0 #a83c12}
+.btn-ghost{border:1.5px solid var(--line);color:var(--cream)}
+
+/* itinerary */
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.day{background:var(--night-2);border:1px solid var(--line);border-radius:16px;padding:24px 22px;position:relative;overflow:hidden}
+.day::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--felt)}
+.day.sat::before{background:var(--firefly)}
+.day.sun::before{background:var(--moss)}
+.day .dl{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--moss);font-weight:700}
+.day h3{font-family:var(--display);font-weight:900;font-size:26px;margin:6px 0 4px}
+.day .tag{font-style:italic;font-family:var(--display);font-weight:600;color:var(--firefly);font-size:15px;display:block;margin-bottom:16px}
+.day ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.day li{font-size:14px;color:var(--cream-dim);padding-left:22px;position:relative;line-height:1.5}
+.day li::before{content:"◆";position:absolute;left:0;top:1px;color:var(--felt);font-size:9px}
+.day.sat li::before{color:var(--firefly)}
+.day.sun li::before{color:var(--moss)}
+.day li b{color:var(--cream);font-weight:600}
+.fineprint{margin-top:22px;font-size:13.5px;color:var(--moss);font-style:italic;max-width:70ch}
+
+/* logistics */
+.logi{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
+.panel{background:var(--night-2);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
+.panel h3{font-family:var(--display);font-weight:900;font-size:22px;margin-bottom:14px}
+.addr{font-family:var(--display);font-weight:900;font-size:clamp(22px,3.4vw,30px);line-height:1.15;margin-bottom:6px}
+.addr small{display:block;font-family:var(--body);font-weight:600;font-size:14px;color:var(--cream-dim);margin-top:6px}
+.kv{display:flex;flex-direction:column;gap:0;margin-top:18px}
+.kv .row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.kv .row span:first-child{color:var(--moss);letter-spacing:.06em;text-transform:uppercase;font-size:12px;font-weight:700;padding-top:2px}
+.kv .row span:last-child{text-align:right;font-weight:600}
+.cars .row{align-items:center}
+.tbd{font-size:11px;font-weight:700;letter-spacing:.08em;background:rgba(233,169,60,.14);color:var(--firefly);border:1px solid rgba(233,169,60,.35);padding:3px 10px;border-radius:999px;text-transform:uppercase}
+.ok{font-size:11px;font-weight:700;letter-spacing:.08em;background:rgba(143,174,156,.14);color:var(--moss);border:1px solid rgba(143,174,156,.4);padding:3px 10px;border-radius:999px;text-transform:uppercase}
+
+/* crew */
+.hoods{display:flex;flex-direction:column;gap:22px}
+.hood .hl{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.hood h3{font-family:var(--display);font-weight:900;font-size:20px}
+.hood .hl small{color:var(--moss);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.hood .hl::after{content:"";flex:1;height:1px;background:var(--line)}
+.names{display:flex;flex-wrap:wrap;gap:9px}
+.name{border:1px solid var(--line);background:var(--pine);border-radius:999px;padding:8px 17px;font-size:14.5px;font-weight:600;text-transform:capitalize;transition:transform .15s ease,border-color .15s ease}
+.name:hover{transform:translateY(-2px) rotate(-1deg);border-color:var(--firefly)}
+.name.bday{background:var(--felt);color:#12100a;border-color:var(--felt);box-shadow:0 0 24px rgba(244,99,42,.4)}
+
+/* pack */
+.pack{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pk{background:var(--night-2);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;gap:16px;align-items:flex-start}
+.pk .ic{font-size:26px;line-height:1;filter:saturate(.9)}
+.pk h3{font-family:var(--display);font-weight:900;font-size:19px;margin-bottom:3px}
+.pk p{font-size:13.5px;color:var(--cream-dim)}
+.rules{margin-top:34px;border:1px dashed var(--line);border-radius:16px;padding:22px 24px}
+.rules h3{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--moss);font-weight:700;margin-bottom:12px}
+.rules ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.rules li{font-size:14px;color:var(--cream-dim)}
+.rules li b{color:var(--cream);font-weight:600}
+
+/* footer */
+footer{position:relative;text-align:center;padding:100px 22px 60px;overflow:hidden;
+  background:linear-gradient(180deg,var(--night) 0%,#0a1a15 100%)}
+footer .big{font-family:var(--display);font-weight:900;font-size:clamp(34px,6.5vw,64px);line-height:1;text-wrap:balance;margin-bottom:16px}
+footer .big em{color:var(--felt);font-style:italic;font-weight:600}
+footer p{color:var(--cream-dim);font-size:14.5px;max-width:52ch;margin:0 auto}
+footer .tiny{margin-top:44px;font-size:12px;color:var(--moss)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+@media (max-width:820px){
+  .days{grid-template-columns:1fr}
+  .logi{grid-template-columns:1fr}
+  .pack{grid-template-columns:1fr}
+  .card{grid-column:span 3}
+  .card.w3{grid-column:span 6}
+  .count .cell{width:66px}
+}
+@media (max-width:520px){
+  .card{grid-column:span 6}
+  .card img{height:200px}
+  .moon{width:46px;height:46px;right:8%;top:4%}
+}
+</style>
+
+<canvas id="confetti"></canvas>
+
+<header class="hero" id="top">
+  <canvas id="sky"></canvas>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="ridge" id="ridge3" style="opacity:.5">
+    <svg viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true"><path fill="#132d25" d="M0,190 L0,120 L40,132 L60,84 L84,128 L120,60 L156,124 L180,96 L214,138 L250,74 L288,130 L320,100 L350,140 L392,66 L430,126 L470,92 L500,134 L540,58 L584,128 L620,98 L654,138 L700,70 L740,128 L780,104 L812,140 L856,64 L900,126 L936,96 L968,136 L1012,58 L1056,124 L1096,94 L1130,136 L1172,68 L1214,128 L1256,100 L1290,140 L1330,76 L1372,130 L1404,104 L1440,132 L1440,190 Z"/></svg>
+  </div>
+  <div class="ridge" id="ridge2" style="opacity:.75">
+    <svg viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#0e231c" d="M0,150 L0,96 L36,108 L58,58 L86,104 L118,36 L152,100 L184,72 L220,112 L260,48 L300,106 L336,80 L370,114 L410,40 L452,102 L492,70 L526,110 L570,34 L612,104 L650,76 L688,112 L732,46 L774,104 L814,82 L848,114 L892,40 L936,102 L974,74 L1010,112 L1052,36 L1096,100 L1136,72 L1172,110 L1216,44 L1258,104 L1300,78 L1336,114 L1378,52 L1414,106 L1440,88 L1440,150 Z"/></svg>
+  </div>
+  <div class="ridge" id="ridge1">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#081511" d="M0,120 L0,78 L30,88 L52,40 L80,84 L110,20 L144,82 L176,54 L212,92 L252,28 L292,86 L328,62 L362,94 L402,22 L444,84 L484,52 L518,90 L562,16 L604,84 L642,58 L680,92 L724,28 L766,86 L806,64 L840,94 L884,22 L928,84 L966,56 L1002,92 L1044,18 L1088,82 L1128,54 L1164,90 L1208,26 L1250,86 L1292,60 L1328,94 L1370,34 L1406,88 L1440,70 L1440,120 Z"/></svg>
+  </div>
+
+  <div class="hero-inner">
+    <span class="eyebrow">A rigorously optimized trip to the woods</span>
+    <h1>A weekend of<br>Day Drinking <span class="accent">&amp; CPAPmaxxing</span></h1>
+    <p class="sub">Three days in the Poconos. Nineteen participants. One 5,000&nbsp;sq&nbsp;ft villa. 0 new bombshells.</p>
+    <div class="datebar">
+      <span>Fri Jul 24 → Sun Jul 26</span><span class="dot">◆</span><span>East Stroudsburg, PA</span><span class="dot">◆</span><span>~1.5 hrs from NYC</span>
+    </div>
+    <div class="count" id="count" aria-label="Countdown to check-in">
+      <div class="cell"><span class="n" id="cd">00</span><span class="l">days</span></div>
+      <div class="cell"><span class="n" id="ch">00</span><span class="l">hrs</span></div>
+      <div class="cell"><span class="n" id="cm">00</span><span class="l">min</span></div>
+      <div class="cell"><span class="n" id="cs">00</span><span class="l">sec</span></div>
+    </div>
+    <button class="cakebtn" id="cake">🎂 I'm coming — log my attendance</button>
+  </div>
+  <div class="scrollcue">The brief</div>
+</header>
+
+<!-- ============ THE HOUSE ============ -->
+<section id="house">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>The Facility</h2>
+    </div>
+    <div class="stats reveal">
+      <span class="stat"><b>7</b> bedrooms</span>
+      <span class="stat"><b>11</b> beds</span>
+      <span class="stat"><b>4.5</b> baths</span>
+      <span class="stat"><b>5,000</b> sq ft</span>
+    </div>
+
+    <div class="gal">
+      <div class="card w6 reveal"><img src="imgs/pool.jpg" alt="The stone chalet and its private pool surrounded by trees">
+        <div class="cap"><h3>The Chalet + The Pool</h3><p>20×45 ft, 3–6 ft deep, comes with a slide. Unheated.</p></div></div>
+      <div class="card reveal"><img src="imgs/hottub.jpg" alt="Hot tub under a wooden pergola with string lights">
+        <div class="cap"><h3>The Hot Tub</h3><p>29 jets, seats 6.</p></div></div>
+      <div class="card reveal"><img src="imgs/theater.jpg" alt="Home movie theater with five leather recliners and a 120-inch screen">
+        <div class="cap"><h3>The Theater</h3><p>120" screen, 5 recliners, 1 Beerio Kart tournament.</p></div></div>
+      <div class="card reveal"><img src="imgs/backyard.jpg" alt="Pool deck with striped umbrellas and rows of yellow chairs">
+        <div class="cap"><h3>The Deck</h3><p>Loungers, umbrellas, and a 20-seat outdoor table. Sunscreen checkpoint (see packing list).</p></div></div>
+      <div class="card w3 reveal"><img src="imgs/dining.jpg" alt="Dining room with one long table set for twenty people">
+        <div class="cap"><h3>Dining for 20</h3></div></div>
+      <div class="card w3 reveal"><img src="imgs/kitchen.jpg" alt="Open kitchen with a long green island and bar stools">
+        <div class="cap"><h3>The Kitchen</h3><p>Electrolyte mixing station, technically.</p></div></div>
+      <div class="card reveal"><img src="imgs/backyard6.jpg" alt="Screened porch with a ping pong table">
+        <div class="cap"><h3>Ping-Pong Porch</h3></div></div>
+      <div class="card reveal"><img src="imgs/living.jpg" alt="Pool table room with orange felt and a neon sign reading welcome to the jungle">
+        <div class="cap"><h3>The Pool Table Room</h3></div></div>
+      <div class="card reveal"><img src="imgs/poker.jpg" alt="Felt poker table with a chip case, a disco ball, and a TV playing football">
+        <div class="cap"><h3>The Poker Room</h3></div></div>
+    </div>
+
+    <div class="amen reveal">
+      <span><b>7 Person Sauna</b></span>
+      <span><b>Bar + poker room</b></span>
+      <span><b>Fire pit</b></span>
+      <span><b>Gas fireplace</b></span>
+      <span><b>An elevator</b>, for some reason</span>
+    </div>
+    <div class="btnrow reveal">
+      <a class="btn btn-solid" href="https://www.airbnb.com/rooms/1126088738348707057" target="_blank" rel="noopener">Here's the full Airbnb listing ↗</a>
+    </div>
+  </div>
+</section>
+
+<svg class="lights" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,10 Q125,34 250,16 Q375,-2 500,18 Q625,38 750,14 Q875,-6 1000,12" fill="none" stroke="#2b4c41" stroke-width="1.5"/>
+  <g fill="#e9a93c">
+    <circle class="bulb" cx="62" cy="22" r="3.4"/><circle class="bulb" cx="145" cy="29" r="3.4"/><circle class="bulb" cx="228" cy="21" r="3.4"/><circle class="bulb" cx="312" cy="13" r="3.4"/><circle class="bulb" cx="395" cy="12" r="3.4"/><circle class="bulb" cx="478" cy="20" r="3.4"/><circle class="bulb" cx="562" cy="28" r="3.4"/><circle class="bulb" cx="645" cy="27" r="3.4"/><circle class="bulb" cx="728" cy="18" r="3.4"/><circle class="bulb" cx="812" cy="9" r="3.4"/><circle class="bulb" cx="895" cy="8" r="3.4"/><circle class="bulb" cx="965" cy="12" r="3.4"/>
+  </g>
+</svg>
+
+<!-- ============ THE PLAN ============ -->
+<section id="plan">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The protocol</span>
+      <h2>Daydrink. Taper. <em>Sleepmax.</em></h2>
+      <p>This itinerary was peer-reviewed. Front-load the fun into daylight hours, taper responsibly by evening, and sleep at a reasonable bedtime.</p>
+    </div>
+    <div class="days">
+      <div class="day fri reveal">
+        <span class="dl">Friday · Jul 24</span>
+        <h3>Load-In</h3>
+        <span class="tag">arrival &amp; systems check</span>
+        <ul>
+          <li><b>4:00 PM</b> — check-in opens.</li>
+          <li>Full facility tour: locate the sauna, the poker room, and the wine/beer/seltzers.</li>
+          <li>Domino's Pizza-order for dinner — carbmaxxing.</li>
+          <li>Hot tub + fire pit under the string lights. Game room warm-ups.</li>
+          <li>Reasonable bedtime. We go hard tomorrow.</li>
+        </ul>
+      </div>
+      <div class="day sat reveal">
+        <span class="dl">Saturday · Jul 25</span>
+        <h3>The Big Day</h3>
+        <span class="tag">peak performance window</span>
+        <ul>
+          <li>Coffee, eggs, electrolytes, pre-drinking supplements</li>
+          <li><b>12:00 PM</b> — the daydrinking window officially opens. Pool, slide, 1:10 water-to-beverage ratio.</li>
+          <li>Beerio Kart tournament, followed by smash</li>
+          <li>Hot tub/sauna when the sun is lower</li>
+          <li>Grilling for dinner: beef/chicken/veggie burgers and sides</li>
+          <li>Poker night in the bar room. Movie in the theater for those who opt out.</li>
+          <li>Evening taper by design — last call early, consume electrolytes, sleepmax.</li>
+        </ul>
+      </div>
+      <div class="day sun reveal">
+        <span class="dl">Sunday · Jul 26</span>
+        <h3>Recovery &amp; Extraction</h3>
+        <ul>
+          <li>Recovery brunch: leftovers, electrolytes, etc.</li>
+          <li>Get one last glimpse of the nature</li>
+          <li>Pack out, sweep the house, hit the road — drop cars off at 2 pm.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="lights" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,12 Q125,-4 250,14 Q375,32 500,16 Q625,0 750,20 Q875,36 1000,14" fill="none" stroke="#2b4c41" stroke-width="1.5"/>
+  <g fill="#e9a93c">
+    <circle class="bulb" cx="62" cy="14" r="3.4"/><circle class="bulb" cx="145" cy="9" r="3.4"/><circle class="bulb" cx="228" cy="15" r="3.4"/><circle class="bulb" cx="312" cy="23" r="3.4"/><circle class="bulb" cx="395" cy="24" r="3.4"/><circle class="bulb" cx="478" cy="18" r="3.4"/><circle class="bulb" cx="562" cy="10" r="3.4"/><circle class="bulb" cx="645" cy="11" r="3.4"/><circle class="bulb" cx="728" cy="19" r="3.4"/><circle class="bulb" cx="812" cy="28" r="3.4"/><circle class="bulb" cx="895" cy="27" r="3.4"/><circle class="bulb" cx="965" cy="18" r="3.4"/>
+  </g>
+</svg>
+
+<!-- ============ LOGISTICS ============ -->
+<section id="logistics">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Logistics</span>
+      <h2>Getting <em>there</em></h2>
+    </div>
+    <div class="logi">
+      <div class="panel reveal">
+        <h3>The coordinates</h3>
+        <p class="addr">60 Turkey Ridge Road<small>East Stroudsburg, Pennsylvania</small></p>
+        <div class="kv">
+          <div class="row"><span>Drive</span><span>~1.5 hrs from NYC — one podcast and change</span></div>
+          <div class="row"><span>Check-in</span><span>Friday, July 24 · 4:00 PM</span></div>
+          <div class="row"><span>Check-out</span><span>1:00 PM · leave it like we found it</span></div>
+          <div class="row"><span>Wi-Fi</span><span>Posted on the fridge when we arrive</span></div>
+        </div>
+        <div class="btnrow">
+          <a class="btn btn-solid" href="https://maps.google.com/?q=60+Turkey+Ridge+Road,+East+Stroudsburg,+PA" target="_blank" rel="noopener">Open in Maps ↗</a>
+        </div>
+      </div>
+      <div class="panel cars reveal">
+        <h3>The convoy</h3>
+        <div class="kv">
+          <div class="row"><span>Car 1</span><span>driver wanted <span class="tbd">tbd</span></span></div>
+          <div class="row"><span>Car 2</span><span>driver wanted <span class="tbd">tbd</span></span></div>
+          <div class="row"><span>Car 3</span><span>driver wanted <span class="tbd">tbd</span></span></div>
+          <div class="row"><span>Car 4</span><span>driver wanted <span class="tbd">tbd</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="lights" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,10 Q125,34 250,16 Q375,-2 500,18 Q625,38 750,14 Q875,-6 1000,12" fill="none" stroke="#2b4c41" stroke-width="1.5"/>
+  <g fill="#e9a93c">
+    <circle class="bulb" cx="62" cy="22" r="3.4"/><circle class="bulb" cx="145" cy="29" r="3.4"/><circle class="bulb" cx="228" cy="21" r="3.4"/><circle class="bulb" cx="312" cy="13" r="3.4"/><circle class="bulb" cx="395" cy="12" r="3.4"/><circle class="bulb" cx="478" cy="20" r="3.4"/><circle class="bulb" cx="562" cy="28" r="3.4"/><circle class="bulb" cx="645" cy="27" r="3.4"/><circle class="bulb" cx="728" cy="18" r="3.4"/><circle class="bulb" cx="812" cy="9" r="3.4"/><circle class="bulb" cx="895" cy="8" r="3.4"/><circle class="bulb" cx="965" cy="12" r="3.4"/>
+  </g>
+</svg>
+
+<!-- ============ THE CREW ============ -->
+<section id="crew">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The participants · n = 19</span>
+    </div>
+    <div class="hoods">
+      <div class="hood reveal">
+        <div class="hl"><h3>Midtown</h3><small>8 heads</small></div>
+        <div class="names"><span class="name bday">kunaal</span><span class="name">shivani</span><span class="name">yash</span><span class="name">purva</span><span class="name">nithu</span><span class="name">hemil</span><span class="name">anya</span><span class="name">aman</span></div>
+      </div>
+      <div class="hood reveal">
+        <div class="hl"><h3>Brokelyn</h3><small>8 heads · the long haul</small></div>
+        <div class="names"><span class="name">pranita</span><span class="name">prerak</span><span class="name">akhilesh</span><span class="name">trisha</span><span class="name">haarika</span><span class="name">prem</span><span class="name">nandita</span><span class="name">rohan</span></div>
+      </div>
+      <div class="hood reveal">
+        <div class="hl"><h3>Upper West Side</h3><small>2 heads</small></div>
+        <div class="names"><span class="name">inaayat</span><span class="name">karan</span></div>
+      </div>
+      <div class="hood reveal">
+        <div class="hl"><h3>Long Island City</h3><small>1 head</small></div>
+        <div class="names"><span class="name">sachit</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="lights" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,12 Q125,-4 250,14 Q375,32 500,16 Q625,0 750,20 Q875,36 1000,14" fill="none" stroke="#2b4c41" stroke-width="1.5"/>
+  <g fill="#e9a93c">
+    <circle class="bulb" cx="62" cy="14" r="3.4"/><circle class="bulb" cx="145" cy="9" r="3.4"/><circle class="bulb" cx="228" cy="15" r="3.4"/><circle class="bulb" cx="312" cy="23" r="3.4"/><circle class="bulb" cx="395" cy="24" r="3.4"/><circle class="bulb" cx="478" cy="18" r="3.4"/><circle class="bulb" cx="562" cy="10" r="3.4"/><circle class="bulb" cx="645" cy="11" r="3.4"/><circle class="bulb" cx="728" cy="19" r="3.4"/><circle class="bulb" cx="812" cy="28" r="3.4"/><circle class="bulb" cx="895" cy="27" r="3.4"/><circle class="bulb" cx="965" cy="18" r="3.4"/>
+  </g>
+</svg>
+
+<!-- ============ PACK (hidden — publish later) ============ -->
+<!--
+<section id="pack">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Required equipment</span>
+      <h2>Pack like you <em>respect the mission</em></h2>
+    </div>
+    <div class="pack">
+      <div class="pk reveal"><span class="ic">🩳</span><div><h3>Swimsuit</h3><p>Pool, hot tub, sauna. Three separate reasons. Forgetting it is a self-report.</p></div></div>
+      <div class="pk reveal"><span class="ic">🎲</span><div><h3>Board games &amp; consoles</h3><p>The house has an arcade with 10,000 games — bring yours anyway. Ego needs options.</p></div></div>
+      <div class="pk reveal"><span class="ic">🧴</span><div><h3>Sunscreen</h3><p>SPF is skincare, and skincare is part of the protocol. Reapplication announcements will be made hourly at the pool.</p></div></div>
+      <div class="pk reveal"><span class="ic">💊</span><div><h3>Your supplement stack</h3><p>Magnesium, electrolytes, creatine, that weird greens powder — bring the whole apothecary. This is a wellness retreat that happens to have a poker room.</p></div></div>
+      <div class="pk reveal"><span class="ic">✨</span><div><h3>Good vibes</h3><p>Explicitly listed on the official spreadsheet, therefore contractually required.</p></div></div>
+      <div class="pk reveal"><span class="ic">😴</span><div><h3>Your sleep A-game</h3><p>Eye mask, mouth tape, whatever you need. Quiet hours are 10 PM — the host requires it, and frankly, the sleepmax agenda welcomes it.</p></div></div>
+    </div>
+  </div>
+</section>
+-->
+
+<!-- ============ HOUSE RULES ============ -->
+<section id="rules">
+  <div class="wrap">
+    <div class="rules reveal">
+      <h3>House rules — the host's, not ours</h3>
+      <ul>
+        <li><b>Quiet hours 10 PM – 8 AM.</b></li>
+        <li><b>No smoking.</b></li>
+        <li><b>Don't move the furniture.</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="big">See you <em>soon.</em></p>
+  <!--
+  <p>July 24–26 · East Stroudsburg, PA · Attendance mandatory, hydration non-negotiable, bedtime enforced with love.</p>
+  <p class="tiny">Built from one extremely official spreadsheet · 🎂🌲</p>
+  -->
+</footer>
+
+<script>
+(function(){
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- countdown ---- */
+  var target = new Date('2026-07-24T16:00:00-04:00').getTime();
+  var cd=document.getElementById('cd'),ch=document.getElementById('ch'),cm=document.getElementById('cm'),cs=document.getElementById('cs');
+  function pad(n){return String(n).padStart(2,'0')}
+  function tick(){
+    var diff = target - Date.now();
+    if (diff <= 0){
+      document.getElementById('count').innerHTML = '<div class="cell" style="width:auto;padding:12px 22px"><span class="n" style="font-size:22px">IT\'S HAPPENING</span></div>';
+      return;
+    }
+    els.d.textContent = pad(Math.floor(diff/864e5));
+    els.h.textContent = pad(Math.floor(diff/36e5)%24);
+    els.m.textContent = pad(Math.floor(diff/6e4)%60);
+    els.s.textContent = pad(Math.floor(diff/1e3)%60);
+    setTimeout(tick, 1000);
+  }
+  var els={d:cd,h:ch,m:cm,s:cs};
+  tick();
+
+  /* ---- stars + fireflies ---- */
+  var sky = document.getElementById('sky'), ctx = sky.getContext('2d');
+  var hero = document.querySelector('.hero');
+  var stars = [], flies = [], W, H, DPR = Math.min(devicePixelRatio||1, 2);
+  function size(){
+    W = hero.clientWidth; H = hero.clientHeight;
+    sky.width = W*DPR; sky.height = H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+    stars = []; flies = [];
+    var ns = Math.floor(W*H/9000);
+    for (var i=0;i<ns;i++) stars.push({x:Math.random()*W, y:Math.random()*H*.72, r:Math.random()*1.2+.3, p:Math.random()*Math.PI*2, sp:.4+Math.random()*1.2});
+    var nf = Math.min(34, Math.floor(W/28));
+    for (var j=0;j<nf;j++) flies.push({x:Math.random()*W, y:H*.45+Math.random()*H*.5, a:Math.random()*Math.PI*2, v:.14+Math.random()*.3, p:Math.random()*Math.PI*2, ps:.8+Math.random()*1.6, r:1.3+Math.random()*1.4});
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    for (var i=0;i<stars.length;i++){
+      var s = stars[i], tw = .45+.55*Math.abs(Math.sin(s.p + t*.0006*s.sp));
+      ctx.globalAlpha = tw*.8; ctx.fillStyle = '#e9edda';
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,7); ctx.fill();
+    }
+    for (var j=0;j<flies.length;j++){
+      var f = flies[j];
+      f.a += (Math.random()-.5)*.25;
+      f.x += Math.cos(f.a)*f.v; f.y += Math.sin(f.a)*f.v*.6;
+      if (f.x<-20) f.x=W+20; if (f.x>W+20) f.x=-20;
+      if (f.y<H*.35) {f.y=H*.35; f.a=Math.PI/2}
+      if (f.y>H+10) {f.y=H+10; f.a=-Math.PI/2}
+      var glow = Math.max(0, Math.sin(f.p + t*.001*f.ps));
+      if (glow>.05){
+        var g = ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*7);
+        g.addColorStop(0,'rgba(233,190,80,'+(glow*.95)+')');
+        g.addColorStop(.35,'rgba(233,169,60,'+(glow*.4)+')');
+        g.addColorStop(1,'rgba(233,169,60,0)');
+        ctx.globalAlpha = 1; ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(f.x,f.y,f.r*7,0,7); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  size();
+  addEventListener('resize', size);
+  if (reduced){ draw(1200); }
+  else (function loop(t){ draw(t||0); requestAnimationFrame(loop); })();
+
+  /* ---- parallax ridges ---- */
+  var r1=document.getElementById('ridge1'), r2=document.getElementById('ridge2'), r3=document.getElementById('ridge3');
+  if (!reduced){
+    var ticking=false;
+    addEventListener('scroll', function(){
+      if (ticking) return; ticking=true;
+      requestAnimationFrame(function(){
+        var y = Math.min(scrollY, innerHeight);
+        r1.style.transform='translateY('+(y*.06)+'px)';
+        r2.style.transform='translateY('+(y*.16)+'px)';
+        r3.style.transform='translateY('+(y*.28)+'px)';
+        ticking=false;
+      });
+    }, {passive:true});
+  }
+
+  /* ---- scroll reveal ---- */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ---- confetti ---- */
+  var cv = document.getElementById('confetti'), cctx = cv.getContext('2d'), bits = [], running = false;
+  function csize(){ cv.width = innerWidth*DPR; cv.height = innerHeight*DPR; cctx.setTransform(DPR,0,0,DPR,0,0); }
+  csize(); addEventListener('resize', csize);
+  var colors = ['#f4632a','#e9a93c','#f2e9d5','#8fae9c','#ff8a55'];
+  function burst(x,y){
+    for (var i=0;i<120;i++){
+      var a = Math.random()*Math.PI*2, v = 4+Math.random()*9;
+      bits.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,g:.22+Math.random()*.1,r:3+Math.random()*4,c:colors[i%colors.length],rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,life:90+Math.random()*50});
+    }
+    if (!running){ running=true; requestAnimationFrame(step); }
+  }
+  function step(){
+    cctx.clearRect(0,0,innerWidth,innerHeight);
+    bits = bits.filter(function(b){ return b.life>0; });
+    bits.forEach(function(b){
+      b.x+=b.vx; b.y+=b.vy; b.vy+=b.g; b.vx*=.985; b.rot+=b.vr; b.life--;
+      cctx.save(); cctx.translate(b.x,b.y); cctx.rotate(b.rot);
+      cctx.globalAlpha = Math.min(1, b.life/40);
+      cctx.fillStyle=b.c; cctx.fillRect(-b.r,-b.r/2,b.r*2,b.r);
+      cctx.restore();
+    });
+    if (bits.length){ requestAnimationFrame(step); } else { running=false; cctx.clearRect(0,0,innerWidth,innerHeight); }
+  }
+  var cake = document.getElementById('cake'), logged = false;
+  cake.addEventListener('click', function(e){
+    var r = cake.getBoundingClientRect();
+    burst(r.left+r.width/2, r.top);
+    if (!logged){ cake.textContent = '✅ Attendance logged. Legally binding.'; logged = true; }
+    else { cake.textContent = '🎂 We know. You\'re very excited.'; }
+  });
+})();
+</script>
