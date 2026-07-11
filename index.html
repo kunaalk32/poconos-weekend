@@ -4,6 +4,8 @@
 <style>
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/fraunces-normal-900.woff2) format('woff2')}
 @font-face{font-family:'Fraunces';font-style:italic;font-weight:600;font-display:swap;src:url(fonts/fraunces-italic-600.woff2) format('woff2')}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%}
 :root{
   --night:#0b1c17;
   --night-2:#0e241d;
@@ -209,7 +211,7 @@ footer .tiny{margin-top:44px;font-size:12px;color:var(--moss)}
       <div class="cell"><span class="n" id="cm">00</span><span class="l">min</span></div>
       <div class="cell"><span class="n" id="cs">00</span><span class="l">sec</span></div>
     </div>
-    <button class="cakebtn" id="cake">🎂 I'm coming — log my attendance</button>
+    <!-- <button class="cakebtn" id="cake">🎂 I'm coming — log my attendance</button> -->
   </div>
   <div class="scrollcue">The brief</div>
 </header>
@@ -335,7 +337,7 @@ footer .tiny{margin-top:44px;font-size:12px;color:var(--moss)}
         <h3>The coordinates</h3>
         <p class="addr">60 Turkey Ridge Road<small>East Stroudsburg, Pennsylvania</small></p>
         <div class="kv">
-          <div class="row"><span>Drive</span><span>~1.5 hrs from NYC — one podcast and change</span></div>
+          <div class="row"><span>Drive</span><span>~1.5 hrs from NYC</span></div>
           <div class="row"><span>Check-in</span><span>Friday, July 24 · 4:00 PM</span></div>
           <div class="row"><span>Check-out</span><span>1:00 PM · leave it like we found it</span></div>
           <div class="row"><span>Wi-Fi</span><span>Posted on the fridge when we arrive</span></div>
@@ -554,7 +556,7 @@ footer .tiny{margin-top:44px;font-size:12px;color:var(--moss)}
     if (bits.length){ requestAnimationFrame(step); } else { running=false; cctx.clearRect(0,0,innerWidth,innerHeight); }
   }
   var cake = document.getElementById('cake'), logged = false;
-  cake.addEventListener('click', function(e){
+  if (cake) cake.addEventListener('click', function(e){
     var r = cake.getBoundingClientRect();
     burst(r.left+r.width/2, r.top);
     if (!logged){ cake.textContent = '✅ Attendance logged. Legally binding.'; logged = true; }
