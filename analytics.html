@@ -21,6 +21,7 @@ html,body{margin:0;padding:0;max-width:100%}
   --body:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
 }
 body{background:var(--night);color:var(--cream);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+#flies{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 ::selection{background:var(--felt);color:#0b1c17}
 a{color:var(--felt-soft)}
 .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
@@ -139,6 +140,8 @@ section{padding:44px 0 0}
 }
 </style>
 
+<canvas id="flies" aria-hidden="true"></canvas>
+
 <nav class="topnav" aria-label="Site">
   <a class="nav-link nav-home" href="index.html">Home</a>
   <a class="nav-link nav-analytics" href="analytics.html" aria-current="page">Analytics</a>
@@ -146,9 +149,8 @@ section{padding:44px 0 0}
 
 <main class="wrap">
   <header class="page-head">
-    <span class="eyebrow">The Poconos Protocol · analytics division</span>
-    <h1>Degenerate <em>Analytics</em></h1>
-    <p>Seven categories. Nineteen suspects. One vote each — and yes, you can revote, coward. Votes are anonymous. For now. 🔦</p>
+    <h1>The <em>Analytics</em> Division</h1>
+    <p>One vote each — and yes, you can revote if needed. Votes are anonymous</p>
     <div id="status">tuning in to the scoreboard…</div>
     <div id="revealBanner">🔦 REVEAL MODE — the ballots are public. Everyone can see everything.</div>
   </header>
@@ -187,18 +189,62 @@ section{padding:44px 0 0}
 
 <div id="toast" hidden></div>
 
+<script>
+/* ---------- ambient fireflies (same species as the home page hero) ---------- */
+(function(){
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv = document.getElementById('flies'), ctx = cv.getContext('2d');
+  var flies = [], W, H, DPR = Math.min(devicePixelRatio || 1, 2);
+  function size(){
+    W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    flies = [];
+    var n = Math.min(34, Math.floor(W / 34));
+    for (var i = 0; i < n; i++) flies.push({
+      x: Math.random() * W, y: Math.random() * H,
+      a: Math.random() * Math.PI * 2, v: .14 + Math.random() * .3,
+      p: Math.random() * Math.PI * 2, ps: .8 + Math.random() * 1.6,
+      r: 1.3 + Math.random() * 1.4
+    });
+  }
+  function draw(t){
+    ctx.clearRect(0, 0, W, H);
+    for (var j = 0; j < flies.length; j++){
+      var f = flies[j];
+      f.a += (Math.random() - .5) * .25;
+      f.x += Math.cos(f.a) * f.v; f.y += Math.sin(f.a) * f.v * .6;
+      if (f.x < -20) f.x = W + 20; if (f.x > W + 20) f.x = -20;
+      if (f.y < -20) f.y = H + 20; if (f.y > H + 20) f.y = -20;
+      var glow = Math.max(0, Math.sin(f.p + t * .001 * f.ps));
+      if (glow > .05){
+        var g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 7);
+        g.addColorStop(0, 'rgba(233,190,80,' + (glow * .95) + ')');
+        g.addColorStop(.35, 'rgba(233,169,60,' + (glow * .4) + ')');
+        g.addColorStop(1, 'rgba(233,169,60,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 7, 0, 7); ctx.fill();
+      }
+    }
+  }
+  size();
+  addEventListener('resize', size);
+  if (reduced){ draw(1200); }
+  else (function loop(t){ draw(t || 0); requestAnimationFrame(loop); })();
+})();
+</script>
+
 <script type="module">
 import { firebaseConfig } from './firebase-config.js';
 
 /* ---------- constants (mirror the Firestore security rules exactly) ---------- */
 const CATEGORIES = [
   { slug: 'drunkest',         q: "Who's getting the drunkest",        sub: 'the daydrinking window is a proving ground' },
-  { slug: 'first-yak',        q: "Who's going to yak first",          sub: 'if any. we believe in you. mostly.' },
+  { slug: 'first-yak',        q: "Who's going to yak first",          sub: 'if any. we believe in you.' },
   { slug: 'poker-loser',      q: "Who's losing the most at poker",    sub: 'buy-ins are emotional, not financial' },
-  { slug: 'breaks-something', q: 'Most likely to break something',    sub: "the feng shui is load-bearing" },
-  { slug: 'sleepmax-mvp',     q: 'Sleepmax MVP',                      sub: 'asleep first, every night, no shame' },
+  { slug: 'breaks-something', q: 'Most likely to break something',    sub: "hopefully no one" },
+  { slug: 'sleepmax-mvp',     q: 'Sleepmax MVP',                      sub: 'asleep first every night' },
   { slug: 'beerio-kart',      q: 'Beerio Kart champion',              sub: 'predicted podium finish' },
-  { slug: 'pharmacy',         q: 'Biggest pharmacy',                  sub: 'most supplements packed per capita' },
+  { slug: 'pharmacy',         q: 'Biggest pharmacy',                  sub: 'most supplements packed' },
 ];
 const ATTENDEES = ['kunaal','shivani','yash','purva','nithu','hemil','anya','aman',
   'pranita','prerak','akhilesh','trisha','haarika','prem','nandita','rohan',
