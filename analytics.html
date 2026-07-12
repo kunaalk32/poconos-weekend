@@ -1,0 +1,479 @@
+<meta charset="utf-8">
+<title>Degenerate Analytics — The Poconos Protocol</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/fraunces-normal-900.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:600;font-display:swap;src:url(fonts/fraunces-italic-600.woff2) format('woff2')}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%}
+:root{
+  --night:#0b1c17;
+  --night-2:#0e241d;
+  --pine:#16302a;
+  --line:#2b4c41;
+  --cream:#f2e9d5;
+  --cream-dim:#c8bda3;
+  --moss:#8fae9c;
+  --felt:#f4632a;
+  --felt-soft:#ff8a55;
+  --firefly:#e9a93c;
+  --display:'Fraunces', Georgia, serif;
+  --body:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+body{background:var(--night);color:var(--cream);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+::selection{background:var(--felt);color:#0b1c17}
+a{color:var(--felt-soft)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+
+/* ---------- NAVBAR ---------- */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;justify-content:flex-end;align-items:center;gap:28px;
+  padding:14px 22px;
+  background:rgba(11,28,23,.6);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(43,76,65,.45)}
+.topnav .nav-link{text-decoration:none;font-weight:700;font-size:13px;
+  letter-spacing:.16em;text-transform:uppercase}
+.topnav .nav-home{color:var(--cream)}
+.topnav .nav-analytics{color:var(--felt)}
+.topnav .nav-link:hover{color:var(--firefly)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--firefly);outline-offset:3px}
+
+/* ---------- PAGE ---------- */
+main{padding:110px 0 80px}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--firefly);font-weight:600}
+.page-head{margin-bottom:20px}
+.page-head .eyebrow{display:block;margin-bottom:10px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(38px,7vw,64px);line-height:1;margin:0 0 12px;text-wrap:balance}
+h1 em{color:var(--felt);font-style:italic;font-weight:600}
+.page-head p{color:var(--cream-dim);max-width:62ch;margin:0}
+#status{margin:18px 0 0;font-size:13px;letter-spacing:.08em;font-weight:600;color:var(--moss)}
+#status.live::before{content:"●";color:var(--moss);margin-right:8px;animation:pulse 2.4s ease-in-out infinite}
+#status.demo{color:var(--firefly);border:1px dashed rgba(233,169,60,.4);border-radius:10px;padding:10px 14px;display:inline-block}
+#status.error{color:var(--felt-soft)}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+#revealBanner{display:none;margin:18px 0 0;padding:12px 16px;border:1px solid rgba(233,169,60,.5);border-radius:12px;
+  background:rgba(233,169,60,.1);color:var(--firefly);font-weight:700;font-size:14px;letter-spacing:.06em}
+body.reveal #revealBanner{display:block}
+
+section{padding:44px 0 0}
+.sec-label{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--moss);font-weight:700;margin-bottom:18px}
+
+/* leaders */
+#leaders .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.leader{background:var(--night-2);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px}
+.leader .q{font-family:var(--display);font-weight:900;font-size:19px;line-height:1.15;text-wrap:balance}
+.leader .who{font-family:var(--display);font-style:italic;font-weight:600;font-size:22px;color:var(--felt);text-transform:capitalize;line-height:1.2}
+.leader .who small{font-family:var(--body);font-style:normal;font-weight:600;font-size:13px;color:var(--cream-dim);text-transform:none;font-variant-numeric:tabular-nums}
+.leader .none{font-style:italic;color:var(--cream-dim);font-size:14px}
+
+/* charts */
+.chart{background:var(--night-2);border:1px solid var(--line);border-radius:16px;padding:24px 22px;margin-bottom:16px}
+.chart .head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.chart h2{font-family:var(--display);font-weight:900;font-size:24px;line-height:1.1;margin:0}
+.chart .sub{font-size:13px;color:var(--moss);font-style:italic;margin:0 0 14px}
+.vote-btn{font-family:var(--body);font-weight:700;font-size:13.5px;color:#12100a;background:var(--felt);border:none;border-radius:999px;
+  padding:10px 18px;cursor:pointer;box-shadow:0 3px 0 #a83c12;transition:transform .12s ease;white-space:nowrap}
+.vote-btn:hover{transform:translateY(-1px)}
+.vote-btn:active{transform:translateY(1px);box-shadow:0 1px 0 #a83c12}
+.bars{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.bar-row{display:grid;grid-template-columns:104px 1fr 40px;gap:12px;align-items:center}
+.bar-name{font-size:13.5px;font-weight:600;color:var(--cream-dim);text-transform:capitalize;text-align:right;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{background:rgba(43,76,65,.32);border-radius:0 4px 4px 0;height:13px;overflow:hidden}
+.bar-fill{height:100%;background:var(--felt);border-radius:0 4px 4px 0;animation:grow .55s ease}
+@keyframes grow{from{width:0}}
+.bar-count{font-size:13.5px;font-weight:700;color:var(--cream);font-variant-numeric:tabular-nums}
+.voters{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 4px}
+.voters span{font-size:11.5px;border:1px dashed var(--line);border-radius:999px;padding:2px 10px;color:var(--moss);text-transform:capitalize}
+.chart .empty{border:1px dashed var(--line);border-radius:12px;padding:16px 18px;font-style:italic;color:var(--cream-dim);font-size:14px;margin-top:10px}
+.skel{height:120px;border:1px dashed var(--line);border-radius:12px;opacity:.4;animation:pulse 1.6s ease-in-out infinite}
+
+/* modal */
+.modal-backdrop{position:fixed;inset:0;z-index:70;background:rgba(11,28,23,.82);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:22px}
+.modal-backdrop[hidden]{display:none}
+.modal{background:var(--night-2);border:1px solid var(--line);border-radius:16px;padding:26px 24px;width:100%;max-width:420px}
+.modal h3{font-family:var(--display);font-weight:900;font-size:22px;line-height:1.15;margin:0 0 4px}
+.modal .mq{font-size:13px;color:var(--moss);font-style:italic;margin:0 0 20px}
+.field{margin-bottom:16px;position:relative}
+.field label{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--moss);font-weight:700;margin-bottom:7px}
+.combo input{width:100%;font-size:16px;font-family:var(--body);color:var(--cream);background:var(--night);
+  border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+.combo input::placeholder{color:rgba(200,189,163,.45)}
+.combo ul{position:absolute;left:0;right:0;top:100%;z-index:5;margin:4px 0 0;padding:5px;list-style:none;
+  background:var(--pine);border:1px solid var(--line);border-radius:10px;max-height:198px;overflow-y:auto;
+  box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.combo ul[hidden]{display:none}
+.combo li{padding:8px 11px;border-radius:7px;font-size:14.5px;text-transform:capitalize;cursor:pointer}
+.combo li:hover,.combo li.active{background:var(--felt);color:#12100a}
+.combo li.nores{color:var(--cream-dim);font-style:italic;cursor:default}
+.combo li.nores:hover{background:none;color:var(--cream-dim)}
+.hint{font-size:12.5px;color:var(--firefly);margin:8px 0 0;display:none}
+.hint.show{display:block}
+.err{font-size:12.5px;color:var(--felt-soft);margin:8px 0 0;display:none}
+.err.show{display:block}
+.modal .actions{display:flex;gap:12px;margin-top:22px}
+.btn-cast{flex:1;font-family:var(--body);font-weight:700;font-size:15px;color:#12100a;background:var(--felt);border:none;border-radius:999px;
+  padding:13px 20px;cursor:pointer;box-shadow:0 3px 0 #a83c12}
+.btn-cast:disabled{opacity:.55;cursor:wait}
+.btn-cancel{font-family:var(--body);font-weight:700;font-size:15px;color:var(--cream);background:none;border:1.5px solid var(--line);
+  border-radius:999px;padding:13px 20px;cursor:pointer}
+
+/* toast */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:80;
+  background:var(--pine);border:1px solid var(--line);border-radius:999px;padding:12px 22px;
+  font-weight:600;font-size:14px;box-shadow:0 14px 30px rgba(0,0,0,.45);white-space:nowrap}
+#toast[hidden]{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  .bar-fill{animation:none}
+  #status.live::before,.skel{animation:none}
+}
+@media (max-width:520px){
+  .bar-row{grid-template-columns:86px 1fr 34px;gap:9px}
+  .bar-name{font-size:12.5px}
+  main{padding-top:96px}
+}
+</style>
+
+<nav class="topnav" aria-label="Site">
+  <a class="nav-link nav-home" href="index.html">Home</a>
+  <a class="nav-link nav-analytics" href="analytics.html" aria-current="page">Analytics</a>
+</nav>
+
+<main class="wrap">
+  <header class="page-head">
+    <span class="eyebrow">The Poconos Protocol · analytics division</span>
+    <h1>Degenerate <em>Analytics</em></h1>
+    <p>Seven categories. Nineteen suspects. One vote each — and yes, you can revote, coward. Votes are anonymous. For now. 🔦</p>
+    <div id="status">tuning in to the scoreboard…</div>
+    <div id="revealBanner">🔦 REVEAL MODE — the ballots are public. Everyone can see everything.</div>
+  </header>
+
+  <section id="leaders">
+    <span class="sec-label">Current standings</span>
+    <div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  </section>
+
+  <section id="charts">
+    <span class="sec-label">The full tallies</span>
+    <div class="list"><div class="skel"></div><div class="skel"></div></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="voteModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">Cast your vote</h3>
+    <p class="mq" id="modalQ"></p>
+    <div class="field">
+      <label for="whoInput">Who are you?</label>
+      <div class="combo" id="comboWho"></div>
+      <p class="hint" id="replaceHint"></p>
+    </div>
+    <div class="field">
+      <label for="pickInput">Who gets your vote?</label>
+      <div class="combo" id="comboPick"></div>
+    </div>
+    <p class="err" id="modalErr"></p>
+    <div class="actions">
+      <button class="btn-cancel" id="btnCancel" type="button">Never mind</button>
+      <button class="btn-cast" id="btnCast" type="button">Cast it</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script type="module">
+import { firebaseConfig } from './firebase-config.js';
+
+/* ---------- constants (mirror the Firestore security rules exactly) ---------- */
+const CATEGORIES = [
+  { slug: 'drunkest',         q: "Who's getting the drunkest",        sub: 'the daydrinking window is a proving ground' },
+  { slug: 'first-yak',        q: "Who's going to yak first",          sub: 'if any. we believe in you. mostly.' },
+  { slug: 'poker-loser',      q: "Who's losing the most at poker",    sub: 'buy-ins are emotional, not financial' },
+  { slug: 'breaks-something', q: 'Most likely to break something',    sub: "the feng shui is load-bearing" },
+  { slug: 'sleepmax-mvp',     q: 'Sleepmax MVP',                      sub: 'asleep first, every night, no shame' },
+  { slug: 'beerio-kart',      q: 'Beerio Kart champion',              sub: 'predicted podium finish' },
+  { slug: 'pharmacy',         q: 'Biggest pharmacy',                  sub: 'most supplements packed per capita' },
+];
+const ATTENDEES = ['kunaal','shivani','yash','purva','nithu','hemil','anya','aman',
+  'pranita','prerak','akhilesh','trisha','haarika','prem','nandita','rohan',
+  'inaayat','karan','sachit'];
+
+/* ---------- state ---------- */
+const state = {
+  votes: new Map(),      // docId -> {category, voter, nominee}
+  reveal: false,
+  votesLoaded: false,
+  error: null,
+  mode: 'live',
+};
+
+/* ---------- store: mock (no config pasted) vs firestore ---------- */
+// NOTE: reads on the votes collection are public — pre-reveal anonymity is a UI
+// convention among friends, not a security property.
+function mockStore() {
+  const seeds = [
+    ['drunkest','shivani','yash'], ['drunkest','yash','prem'], ['drunkest','prem','yash'],
+    ['first-yak','kunaal','rohan'], ['first-yak','rohan','kunaal'],
+    ['poker-loser','anya','hemil'],
+    ['sleepmax-mvp','trisha','purva'], ['sleepmax-mvp','purva','trisha'], ['sleepmax-mvp','karan','purva'],
+    ['beerio-kart','sachit','sachit'],
+  ];
+  const map = new Map(seeds.map(([c,v,n]) => [`${c}_${v}`, {category:c, voter:v, nominee:n}]));
+  let notifyVotes = null;
+  return {
+    mode: 'demo',
+    subscribeVotes(cb) { notifyVotes = cb; setTimeout(() => cb(new Map(map)), 250); },
+    subscribeReveal(cb) { cb(new URLSearchParams(location.search).get('reveal') === '1'); },
+    castVote(category, voter, nominee) {
+      return new Promise(res => setTimeout(() => {
+        map.set(`${category}_${voter}`, {category, voter, nominee});
+        notifyVotes && notifyVotes(new Map(map));
+        res();
+      }, 150));
+    },
+  };
+}
+
+async function firestoreStore() {
+  const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+  const { getFirestore, collection, doc, onSnapshot, setDoc, serverTimestamp } =
+    await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+  const db = getFirestore(initializeApp(firebaseConfig));
+  return {
+    mode: 'live',
+    subscribeVotes(cb, errCb) {
+      onSnapshot(collection(db, 'votes'), snap => {
+        const map = new Map();
+        snap.forEach(d => map.set(d.id, d.data()));
+        cb(map);
+      }, errCb);
+    },
+    subscribeReveal(cb) {
+      onSnapshot(doc(db, 'config', 'settings'),
+        snap => cb(snap.data()?.reveal === true),
+        () => {});   // non-fatal: reveal stays off
+    },
+    castVote(category, voter, nominee) {
+      return setDoc(doc(db, 'votes', `${category}_${voter}`),
+        { category, voter, nominee, updatedAt: serverTimestamp() });
+    },
+  };
+}
+
+/* ---------- aggregation ---------- */
+function aggregate() {
+  const byCat = {};
+  for (const c of CATEGORIES) byCat[c.slug] = new Map();
+  for (const v of state.votes.values()) {
+    const m = byCat[v.category];
+    if (!m || !ATTENDEES.includes(v.nominee)) continue;
+    if (!m.has(v.nominee)) m.set(v.nominee, { count: 0, voters: [] });
+    const e = m.get(v.nominee);
+    e.count++; e.voters.push(v.voter);
+  }
+  const out = {};
+  for (const c of CATEGORIES) {
+    const entries = [...byCat[c.slug].entries()]
+      .map(([nominee, e]) => ({ nominee, count: e.count, voters: e.voters.sort() }))
+      .sort((a, b) => b.count - a.count || a.nominee.localeCompare(b.nominee));
+    const max = entries.length ? entries[0].count : 0;
+    out[c.slug] = { entries, max, leaders: entries.filter(e => e.count === max).map(e => e.nominee) };
+  }
+  return out;
+}
+
+/* ---------- rendering ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+function render() {
+  renderStatus();
+  document.body.classList.toggle('reveal', state.reveal);
+  if (!state.votesLoaded) return;   // keep skeletons until first snapshot
+  const agg = aggregate();
+  renderLeaders(agg);
+  renderCharts(agg);
+}
+
+function renderStatus() {
+  const el = $('status');
+  el.className = '';
+  if (state.error)              { el.className = 'error'; el.textContent = "can't reach the scoreboard — check your signal and refresh"; }
+  else if (state.mode === 'demo'){ el.className = 'demo';  el.textContent = 'DEMO MODE — fake votes. Paste the Firebase config into firebase-config.js to go live.'; }
+  else if (state.votesLoaded)   { el.className = 'live';  el.textContent = 'live — updates in real time'; }
+  else                          { el.textContent = 'tuning in to the scoreboard…'; }
+}
+
+function renderLeaders(agg) {
+  $('leaders').querySelector('.grid').innerHTML = CATEGORIES.map(c => {
+    const { max, leaders } = agg[c.slug];
+    const who = max === 0
+      ? '<span class="none">no votes yet — be the first</span>'
+      : `<span class="who">${leaders.map(esc).join(' & ')} <small>· ${max} vote${max === 1 ? '' : 's'}</small></span>`;
+    return `<div class="leader"><span class="eyebrow">${esc(c.slug)}</span><span class="q">${esc(c.q)}</span>${who}</div>`;
+  }).join('');
+}
+
+function renderCharts(agg) {
+  $('charts').querySelector('.list').innerHTML = CATEGORIES.map(c => {
+    const { entries, max } = agg[c.slug];
+    const body = entries.length === 0
+      ? '<div class="empty">nothing on the board yet.</div>'
+      : `<div class="bars">${entries.map(e => {
+          const pct = Math.max(4, Math.round(e.count / max * 100));
+          const chips = state.reveal
+            ? `<div class="voters">${e.voters.map(v => `<span>${esc(v)}</span>`).join('')}</div>` : '';
+          return `<div class="bar-row">
+            <span class="bar-name">${esc(e.nominee)}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            <span class="bar-count">${e.count}</span>
+          </div>${chips}`;
+        }).join('')}</div>`;
+    return `<div class="chart">
+      <div class="head"><h2>${esc(c.q)}</h2>
+        <button class="vote-btn" type="button" data-cat="${esc(c.slug)}">Cast vote</button></div>
+      <p class="sub">${esc(c.sub)}</p>
+      ${body}
+    </div>`;
+  }).join('');
+}
+
+/* ---------- searchable dropdown factory ---------- */
+function makeCombo(container, inputId, placeholder, onPick) {
+  container.innerHTML = `<input id="${inputId}" type="text" autocomplete="off" spellcheck="false"
+    placeholder="${placeholder}" role="combobox" aria-expanded="false" aria-autocomplete="list"><ul hidden></ul>`;
+  const input = container.querySelector('input');
+  const list = container.querySelector('ul');
+  let value = null, active = -1, items = [];
+
+  function open(filter) {
+    items = ATTENDEES.filter(n => n.includes(filter.toLowerCase().trim()));
+    list.innerHTML = items.length
+      ? items.map(n => `<li>${esc(n)}</li>`).join('')
+      : '<li class="nores">nobody by that name is invited</li>';
+    list.hidden = false; active = -1;
+    input.setAttribute('aria-expanded', 'true');
+  }
+  function close() { list.hidden = true; active = -1; input.setAttribute('aria-expanded', 'false'); }
+  function pick(name) { value = name; input.value = name; close(); onPick && onPick(name); }
+
+  input.addEventListener('input', () => { value = null; open(input.value); onPick && onPick(null); });
+  input.addEventListener('focus', () => open(input.value));
+  input.addEventListener('blur', () => setTimeout(() => {   // let li mousedown land first
+    const typed = input.value.toLowerCase().trim();
+    if (!value && ATTENDEES.includes(typed)) pick(typed);   // exact typed name auto-accepts
+    close();
+  }, 120));
+  input.addEventListener('keydown', e => {
+    if (list.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { open(input.value); return; }
+    if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, items.length - 1); paint(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); paint(); }
+    else if (e.key === 'Enter') { e.preventDefault();
+      if (active >= 0 && items[active]) pick(items[active]);
+      else if (items.length === 1) pick(items[0]);
+      else { const t = input.value.toLowerCase().trim(); if (ATTENDEES.includes(t)) pick(t); } }
+    else if (e.key === 'Escape') close();
+  });
+  function paint() { [...list.children].forEach((li, i) => li.classList.toggle('active', i === active)); }
+  list.addEventListener('mousedown', e => {
+    if (e.target.tagName === 'LI' && !e.target.classList.contains('nores')) pick(e.target.textContent);
+  });
+
+  return {
+    get value() { return value; },
+    reset() { value = null; input.value = ''; close(); },
+    focus() { input.focus(); },
+  };
+}
+
+/* ---------- vote modal ---------- */
+let currentCat = null;
+const modal = $('voteModal');
+const comboWho = makeCombo($('comboWho'), 'whoInput', 'start typing your name…', updateReplaceHint);
+const comboPick = makeCombo($('comboPick'), 'pickInput', 'your nominee…');
+
+function openModal(catSlug) {
+  currentCat = CATEGORIES.find(c => c.slug === catSlug);
+  $('modalQ').textContent = currentCat.q;
+  $('modalErr').classList.remove('show');
+  $('replaceHint').classList.remove('show');
+  comboWho.reset(); comboPick.reset();
+  modal.hidden = false;
+  comboWho.focus();
+}
+function closeModal() { modal.hidden = true; currentCat = null; }
+
+function updateReplaceHint(voter) {
+  const hint = $('replaceHint');
+  if (voter && currentCat) {
+    const prev = state.votes.get(`${currentCat.slug}_${voter}`);
+    if (prev) { hint.textContent = `you already voted ${prev.nominee} — submitting replaces it`; hint.classList.add('show'); return; }
+  }
+  hint.classList.remove('show');
+}
+
+$('charts').addEventListener('click', e => {
+  const btn = e.target.closest('.vote-btn');
+  if (btn) openModal(btn.dataset.cat);
+});
+$('btnCancel').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+$('btnCast').addEventListener('click', async () => {
+  const voter = comboWho.value, nominee = comboPick.value;
+  const err = $('modalErr');
+  if (!voter || !nominee) {
+    err.textContent = 'pick both names from the list — write-ins are not on the ballot';
+    err.classList.add('show');
+    return;
+  }
+  err.classList.remove('show');
+  const btn = $('btnCast');
+  btn.disabled = true; btn.textContent = 'casting…';
+  const cat = currentCat;
+  try {
+    await store.castVote(cat.slug, voter, nominee);
+    closeModal();
+    toast(`vote in 🍻 — ${nominee} for “${cat.q.toLowerCase()}”`);
+  } catch (e) {
+    err.textContent = "couldn't reach the scoreboard — try again";
+    err.classList.add('show');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Cast it';
+  }
+});
+
+let toastTimer = null;
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg; el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+}
+
+/* ---------- boot ---------- */
+let store;
+try {
+  store = String(firebaseConfig.apiKey).startsWith('PASTE_') ? mockStore() : await firestoreStore();
+  state.mode = store.mode;
+  renderStatus();
+  store.subscribeVotes(
+    map => { state.votes = map; state.votesLoaded = true; state.error = null; render(); },
+    err => { console.error(err); state.error = err; render(); });
+  store.subscribeReveal(flag => { state.reveal = flag; render(); });
+  setTimeout(() => {   // offline watchdog: no data, no error, 10s in
+    if (!state.votesLoaded && !state.error) { state.error = new Error('timeout'); render(); }
+  }, 10000);
+} catch (e) {
+  console.error(e);
+  state.error = e;
+  renderStatus();
+}
+</script>

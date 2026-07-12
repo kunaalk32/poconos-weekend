@@ -62,6 +62,20 @@ a{color:var(--felt-soft)}
 .scrollcue::after{content:"";display:block;width:1px;height:34px;background:linear-gradient(var(--moss),transparent);margin:8px auto 0;animation:drip 2s ease-in-out infinite}
 @keyframes drip{0%,100%{opacity:.35}50%{opacity:1}}
 
+/* ---------- NAVBAR ---------- */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;justify-content:flex-end;align-items:center;gap:28px;
+  padding:14px 22px;
+  background:rgba(11,28,23,.6);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(43,76,65,.45)}
+.topnav .nav-link{text-decoration:none;font-weight:700;font-size:13px;
+  letter-spacing:.16em;text-transform:uppercase}
+.topnav .nav-home{color:var(--cream)}
+.topnav .nav-analytics{color:var(--felt)}
+.topnav .nav-link:hover{color:var(--firefly)}
+
 /* ---------- SECTIONS ---------- */
 section{padding:84px 0 30px}
 .lights{display:block;width:100%;max-width:1060px;margin:0 auto;padding:0 22px;height:46px;overflow:visible}
@@ -179,11 +193,16 @@ footer .tiny{margin-top:44px;font-size:12px;color:var(--moss)}
 @media (max-width:520px){
   .card{grid-column:span 6}
   .card img{height:200px}
-  .moon{width:46px;height:46px;right:8%;top:4%}
+  .moon{width:46px;height:46px;right:8%;top:9%}
 }
 </style>
 
 <canvas id="confetti"></canvas>
+
+<nav class="topnav" aria-label="Site">
+  <a class="nav-link nav-home" href="index.html" aria-current="page">Home</a>
+  <a class="nav-link nav-analytics" href="analytics.html">Analytics</a>
+</nav>
 
 <header class="hero" id="top">
   <canvas id="sky"></canvas>

@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// Paste into: Firebase console → Firestore Database → Rules → Publish.
+// No auth — honor system among 19 friends. Rules validate everything validatable:
+// doc shape, allowed names/categories, docId format, server timestamp, no deletes.
+// NOTE: reads are public, so pre-reveal "anonymity" is a UI convention, not a
+// security property. Fine for this crowd.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function attendees() {
+      return ['kunaal','shivani','yash','purva','nithu','hemil','anya','aman',
+              'pranita','prerak','akhilesh','trisha','haarika','prem','nandita',
+              'rohan','inaayat','karan','sachit'];
+    }
+
+    function categories() {
+      return ['drunkest','first-yak','poker-loser','breaks-something',
+              'sleepmax-mvp','beerio-kart','pharmacy'];
+    }
+
+    function isValidVote(voteId) {
+      let d = request.resource.data;
+      return d.keys().hasAll(['category','voter','nominee','updatedAt'])
+          && d.keys().hasOnly(['category','voter','nominee','updatedAt'])
+          && d.category is string && d.category in categories()
+          && d.voter    is string && d.voter    in attendees()
+          && d.nominee  is string && d.nominee  in attendees()
+          && d.updatedAt == request.time
+          && voteId == d.category + '_' + d.voter;
+    }
+
+    match /votes/{voteId} {
+      allow read: if true;
+      // update needed too: a revote is a setDoc on an existing doc = UPDATE
+      allow create, update: if isValidVote(voteId);
+      allow delete: if false;
+    }
+
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if false;   // host flips reveal via console (console bypasses rules)
+    }
+  }
+}
