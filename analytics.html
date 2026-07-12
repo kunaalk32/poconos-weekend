@@ -27,7 +27,7 @@ a{color:var(--felt-soft)}
 
 /* ---------- NAVBAR ---------- */
 .topnav{position:fixed;top:0;left:0;right:0;z-index:50;
-  display:flex;justify-content:flex-end;align-items:center;gap:28px;
+  display:flex;justify-content:center;align-items:center;gap:28px;
   padding:14px 22px;
   background:rgba(11,28,23,.6);
   -webkit-backdrop-filter:blur(12px);
@@ -41,7 +41,7 @@ a{color:var(--felt-soft)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--firefly);outline-offset:3px}
 
 /* ---------- PAGE ---------- */
-main{padding:110px 0 80px}
+main.wrap{padding-top:140px;padding-bottom:80px}
 .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--firefly);font-weight:600}
 .page-head{margin-bottom:20px}
 .page-head .eyebrow{display:block;margin-bottom:10px}
@@ -135,7 +135,7 @@ section{padding:44px 0 0}
 @media (max-width:520px){
   .bar-row{grid-template-columns:86px 1fr 34px;gap:9px}
   .bar-name{font-size:12.5px}
-  main{padding-top:96px}
+  main.wrap{padding-top:118px}
 }
 </style>
 
